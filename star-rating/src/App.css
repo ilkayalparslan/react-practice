@@ -1,0 +1,33 @@
+.app {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  gap: 1rem;
+  font-family: system-ui, sans-serif;
+  background: #fdf8f0;
+  color: #3b2f2f;
+  text-align: center;
+}
+
+.star-rating {
+  display: flex;
+  gap: 0.25rem;
+  justify-content: center;
+}
+
+.star {
+  font-size: 2.5rem;
+  color: #d9d2c5;
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    color 0.15s;
+}
+
+.star:hover {
+  transform: scale(1.2);
+}
+
+.star.filled {
+  color: #f5a623;
+}

@@ -34,6 +34,7 @@ React + Zustand mini projects for learning.
 | Infinite Scroll    | IntersectionObserver, lazy loading                       |
 | Movie Discovery    | Multi-store, async cache, URL params, persist middleware |
 | Hotel Website      | Multi-page, booking flow, gallery, modal, datepicker     |
+| Star Rating        | Props, default props, useState, hover, callback props    |
 
 ## Tech Stack
 
