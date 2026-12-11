@@ -1,0 +1,20 @@
+.movie-list {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.movie-list__title {
+  margin: 0 0 4px;
+}
+
+.movie-list__count {
+  margin: 0 0 16px;
+  color: #6b7280;
+}
+
+.movie-list__grid {
+  display: grid;
+  gap: 12px;
+}

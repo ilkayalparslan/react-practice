@@ -1,0 +1,31 @@
+.movie-card {
+  padding: 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.movie-card__title {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.movie-card__meta {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.movie-card__genre {
+  text-transform: capitalize;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.movie-card__desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}

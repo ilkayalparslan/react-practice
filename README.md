@@ -35,6 +35,7 @@ React + Zustand mini projects for learning.
 | Movie Discovery    | Multi-store, async cache, URL params, persist middleware |
 | Hotel Website      | Multi-page, booking flow, gallery, modal, datepicker     |
 | Star Rating        | Props, default props, useState, hover, callback props    |
+| Film Arama         | Props, callback props, controlled input, search + genre filter |
 
 ## Tech Stack
 
