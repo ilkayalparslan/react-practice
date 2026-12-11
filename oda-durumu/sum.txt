@@ -1,0 +1,227 @@
+Proje: otelOdaDurumu (React + Vite, JavaScript)
+Oda durum panosu: odalar data/rooms.js'den gelir, durum useReducer ile değişir, renkler data-status -> CSS değişkeni (--status-color) ile gelir.
+
+Dosya yapısı (src/):
+  App.jsx
+  components/RoomBoard.css
+  components/RoomBoard.jsx
+  components/RoomCard.css
+  components/RoomCard.jsx
+  data/rooms.js
+  index.css
+  main.jsx
+  reducers/roomsReducer.js
+
+==================== src/main.jsx ====================
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.jsx'
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)
+
+==================== src/App.jsx ====================
+import RoomBoard from './components/RoomBoard';
+
+function App() {
+  return (
+    <>
+      <RoomBoard />
+    </>
+  );
+}
+
+export default App;
+
+==================== src/components/RoomBoard.jsx ====================
+import { useReducer } from 'react';
+import './RoomBoard.css';
+import RoomCard from './RoomCard';
+import { rooms as initialRooms } from '../data/rooms';
+import { roomsReducer } from '../reducers/roomsReducer';
+
+function RoomBoard() {
+  const [rooms, dispatch] = useReducer(roomsReducer, initialRooms);
+  return (
+    <div className='room-board'>
+      <h1 className='room-board__title'>Oda Durumu</h1>
+      <div className='room-board__grid'>
+        {rooms.map((room) => (
+          <RoomCard key={room.id} room={room} dispatch={dispatch} />
+        ))}
+      </div>
+    </div>
+  );
+}
+export default RoomBoard;
+
+==================== src/components/RoomBoard.css ====================
+.room-board {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    'Open Sans',
+    'Helvetica Neue',
+    sans-serif;
+}
+
+.room-board__title {
+  margin: 0 0 20px;
+}
+
+.room-board__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+==================== src/components/RoomCard.jsx ====================
+import './RoomCard.css';
+
+const statusLabels = {
+  clean: 'Temiz',
+  dirty: 'Kirli',
+  cleaning: 'Temizleniyor',
+  inspected: 'Kontrol Edildi',
+};
+
+function RoomCard({ room, dispatch }) {
+  const otherStatuses = Object.keys(statusLabels).filter(
+    (status) => status !== room.status,
+  );
+
+  return (
+    <div className='room-card' data-status={room.status}>
+      <h3 className='room-card__number'>Oda {room.number}</h3>
+      <p className='room-card__status'>{statusLabels[room.status]}</p>
+
+      <div className='room-card__actions'>
+        {otherStatuses.map((status) => (
+          <button
+            key={status}
+            className='room-card__btn'
+            data-status={status}
+            onClick={() =>
+              dispatch({ type: 'SET_STATUS', payload: { id:room.id, status} })
+            }
+          >
+            {statusLabels[status]}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+export default RoomCard;
+
+==================== src/components/RoomCard.css ====================
+.room-card {
+  --status-color: #9ca3af;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background: #fff;
+  border: 3px solid var(--status-color);
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+[data-status='clean'] {
+  --status-color: #4ade80;
+}
+
+[data-status='dirty'] {
+  --status-color: #f87171;
+}
+
+[data-status='cleaning'] {
+  --status-color: #facc15;
+}
+
+[data-status='inspected'] {
+  --status-color: #60a5fa;
+}
+
+.room-card__number {
+  margin: 0;
+  font-size: 18px;
+}
+
+.room-card__status {
+  align-self: flex-start;
+  margin: 0;
+  padding: 2px 10px;
+  font-size: 13px;
+  border-radius: 999px;
+  background: var(--status-color);
+  color: #1f2937;
+}
+
+.room-card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.room-card__btn {
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937;
+  background: var(--status-color);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: filter 0.15s ease-in;
+}
+
+.room-card__btn:hover {
+  filter: brightness(0.9);
+}
+
+.room-card__btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+==================== src/data/rooms.js ====================
+export const rooms = [
+  { id: 1, number: '101', status: 'clean' },
+  { id: 2, number: '102', status: 'dirty' },
+  { id: 3, number: '201', status: 'cleaning' },
+  { id: 4, number: '202', status: 'inspected' },
+  { id: 5, number: '203', status: 'dirty' },
+  { id: 6, number: '301', status: 'cleaning' },
+];
+
+==================== src/reducers/roomsReducer.js ====================
+export function roomsReducer(state, action) {
+  switch (action.type) {
+    case 'SET_STATUS':
+      return state.map((room) =>
+        room.id === action.payload.id
+          ? { ...room, status: action.payload.status }
+          : room,
+      );
+    default:
+      return state;
+  }
+}
+
+==================== src/index.css ====================
+(boş dosya)
