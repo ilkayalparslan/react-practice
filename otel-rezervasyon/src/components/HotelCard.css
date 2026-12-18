@@ -1,0 +1,139 @@
+.hotel-card {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  min-height: 280px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.hotel-card__media {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: var(--color-border);
+  overflow: hidden;
+  color: var(--color-muted);
+}
+
+.hotel-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid (--color-border);
+  border-radius: 6px;
+  background: var(--color-bg);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 16px;
+}
+
+.hotel-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  border: 1px solid (--color-border);
+  border-radius: 6px;
+  background: var(--color-bg);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.hotel-card__rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid (--color-border);
+  border-radius: 6px;
+  background: var(--color-bg);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.hotel-card__price {
+  margin-top: auto;
+  text-align: right;
+}
+
+.hotel-card__name {
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+.hotel-card__stars {
+  color: var(--color-accent);
+  font-size: 0.875rem;
+  letter-spacing: 1px;
+}
+
+.hotel-card__score {
+  background: var(--color-text);
+  color: var(--color-surface);
+  font-size: 0.875rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.hotel-card__label {
+  color: var(--color-accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.hotel-card__reviews {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.hotel-card__nearby {
+  color: var(--color-muted);
+  font-size: 0.7rem;
+}
+
+.hotel-card__amenity {
+  color: var(--color-accent);
+  font-size: 0.8rem;
+}
+
+.hotel-card__badge {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--color-accent) 10%, white);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.hotel-card__amount strong {
+  color: var(--color-price);
+  font-size: 1.225rem;
+}
+
+.hotel-card__taxes {
+  color: var(--color-muted);
+  font-size: 0.65rem;
+}
+
+.hotel-card__points {
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.hotel-card {
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+}
+
+.hotel-card:hover {
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.08);
+}
+
+.hotel-card:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}

@@ -1,0 +1,24 @@
+.hotel-results {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hotel-results__title {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.hotel-results__count {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.hotel-results__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}

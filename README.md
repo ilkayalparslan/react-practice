@@ -36,6 +36,7 @@ React + Zustand mini projects for learning.
 | Hotel Website      | Multi-page, booking flow, gallery, modal, datepicker     |
 | Star Rating        | Props, default props, useState, hover, callback props    |
 | Film Arama         | Props, callback props, controlled input, search + genre filter |
+| Otel Rezervasyon   | Props, derived values, pure utils (haversine), BEM, a11y — WIP: useReducer + Context, own calendar |
 
 ## Tech Stack
 
